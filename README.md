@@ -111,12 +111,12 @@ Multi-agent orchestration system enabling any AI tool to coordinate complex task
 **Commands:**
 | Command | Purpose |
 |---------|---------|
-| `/maestro plan <goal>` | Decompose goal into atomic tasks |
-| `/maestro challenge` | Have spokes challenge the plan |
-| `/maestro run [task-id]` | Execute plan or specific task |
-| `/maestro review [task-id]` | Cross-tool review of completed work |
-| `/maestro status` | Display current orchestration state |
-| `/maestro report` | Generate execution walkthrough |
+| `/maestro-01-plan <goal>` | Decompose goal into atomic tasks |
+| `/maestro-02-challenge` | Have spokes challenge the plan |
+| `/maestro-03-run [task-id]` | Execute plan or specific task |
+| `/maestro-04-review [task-id]` | Cross-tool review of completed work |
+| `/maestro-05-status` | Display current orchestration state |
+| `/maestro-06-report` | Generate execution walkthrough |
 
 **How it works:**
 1. **Plan** → Hub analyzes codebase, creates task breakdown with specialist assignments
@@ -159,7 +159,7 @@ installer/python/features/<feature-name>/
 
 **Single vs. multi-skill features:**
 - Single skill: `skills/continuity/SKILL.md`
-- Multiple skills: `skills/maestro-plan/SKILL.md`, `skills/maestro-run/SKILL.md`, etc.
+- Multiple skills: `skills/maestro-01-plan/SKILL.md`, `skills/maestro-03-run/SKILL.md`, etc.
 
 ## Managed Blocks
 
@@ -193,7 +193,7 @@ nexus-ai
 
 To release a new version:
 
-1. Update version in `installer/__init__.py` and `pyproject.toml`
+1. Update version in `installer/__init__.py` and `pyproject.toml`, plus the fallbacks in `installer/python/__init__.py` and `installer/python/nexus.py`
 2. Commit and push to main
 3. Create and push a tag:
    ```bash
