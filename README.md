@@ -73,39 +73,33 @@ agent-tools/
 Session continuity tracking across projects with seamless tool switching.
 
 **How it works:**
-1. **Run `/continuity`** → Agent reads `.ai/CONTINUITY.md`, presents summary and suggested prompt
+1. **Run `/continuity`** → Agent reads `.ai/CONTINUITY.md`, checks it against the project, then presents the summary and suggested prompt
 2. **Update** → Confirm to update with current session state
 3. **Next session** → Run `/continuity` again to resume context
 
 **Unified location:** All tools read/write to `.ai/CONTINUITY.md` in your project root. This enables switching between Claude, Gemini, and Codex without losing context.
 
-**Format (~500 tokens):**
+**Format:** A handoff that complements `git log` instead of repeating it. There's no length limit.
 ```markdown
 # Continuity
 
-## Summary
-[Project context - what is being built and why]
+## Orientation
+[Where this sits in the broader work]
 
-## Completed
-- [Recent finished work items, 5-7 max]
+## Why we're here, not somewhere else
+[Decisions, constraints and rejected alternatives that git doesn't show]
 
-## In Progress
-- [Active work not yet complete]
+## Open threads
+[Work in flight with no commit yet, and what would close it]
 
-## Blocked
-[Impediments or "None"]
-
-## Key Files
-- `path/to/file` - [description]
-
-## Context
-[Session state, preferences, constraints]
+## Pitfalls for the next session
+[Gotchas not yet stable enough for CLAUDE.md]
 
 ## Suggested Prompt
-> [Actionable prompt to continue work in next session]
+> [Copy-pasteable prompt that resumes the work cold]
 
 ## Source
-[Tool Name] | [YYYY-MM-DD HH:MM UTC]
+[Tool Name] | [YYYY-MM-DD HH:MM UTC] | [git HEAD short sha]
 ```
 
 **Migration:** Tools automatically detect legacy files (`.claude/CONTINUITY.md`, `.gemini/CONTINUITY.md`, `.codex/CONTINUITY.md`) and offer to migrate them to the unified location.
