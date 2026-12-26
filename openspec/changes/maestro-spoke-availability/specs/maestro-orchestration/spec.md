@@ -6,7 +6,7 @@
 The system SHALL detect and confirm available spoke tools before creating an orchestration plan.
 
 #### Scenario: Hub identification
-- **WHEN** user invokes `/maestro plan`
+- **WHEN** user invokes `/maestro-01-plan`
 - **THEN** the system identifies the current tool as the hub
 
 #### Scenario: Spoke detection
@@ -27,11 +27,11 @@ The system SHALL detect and confirm available spoke tools before creating an orc
 
 ## MODIFIED Requirements
 
-### Requirement: Plan Command
-The system SHALL provide a `/maestro plan` command that decomposes a high-level goal into atomic tasks.
+### Requirement: Plan Skill
+The system SHALL provide a `/maestro-01-plan` skill that decomposes a high-level goal into atomic tasks.
 
 #### Scenario: Spoke detection at start
-- **WHEN** user invokes `/maestro plan <goal>`
+- **WHEN** user invokes `/maestro-01-plan <goal>`
 - **THEN** the hub first detects and confirms available spoke tools before proceeding
 
 #### Scenario: Goal decomposition
@@ -50,11 +50,11 @@ The system SHALL provide a `/maestro plan` command that decomposes a high-level 
 - **WHEN** user approves the plan
 - **THEN** the hub writes the plan to `.ai/MAESTRO.md` including the Available Tools section
 
-### Requirement: Challenge Command
-The system SHALL provide a `/maestro challenge` command that has spokes challenge the hub's plan before execution.
+### Requirement: Challenge Skill
+The system SHALL provide a `/maestro-02-challenge` skill that has spokes challenge the hub's plan before execution.
 
 #### Scenario: Interactive tool selection
-- **WHEN** user invokes `/maestro challenge` without `--tool` or `--all` flags
+- **WHEN** user invokes `/maestro-02-challenge` without `--tool` or `--all` flags
 - **THEN** the hub presents an interactive menu for selecting the challenger tool
 
 #### Scenario: Menu shows available tools only
@@ -62,7 +62,7 @@ The system SHALL provide a `/maestro challenge` command that has spokes challeng
 - **THEN** it shows only tools listed in the Available Tools section of `.ai/MAESTRO.md`
 
 #### Scenario: Flag bypass for challenge
-- **WHEN** user invokes `/maestro challenge` with `--tool=<name>` or `--all` flag
+- **WHEN** user invokes `/maestro-02-challenge` with `--tool=<name>` or `--all` flag
 - **THEN** the interactive menu is skipped and the specified tool(s) are used
 
 #### Scenario: Plan dispatch for challenge
@@ -77,11 +77,11 @@ The system SHALL provide a `/maestro challenge` command that has spokes challeng
 - **WHEN** hub receives challenges
 - **THEN** the hub incorporates feedback and revises the plan before user approval
 
-### Requirement: Review Command
-The system SHALL provide a `/maestro review` command that has a different spoke review work before the hub accepts it.
+### Requirement: Review Skill
+The system SHALL provide a `/maestro-04-review` skill that has a different spoke review work before the hub accepts it.
 
 #### Scenario: Interactive reviewer selection
-- **WHEN** user invokes `/maestro review` without `--tool` flag
+- **WHEN** user invokes `/maestro-04-review` without `--tool` flag
 - **THEN** the hub presents an interactive menu for selecting the reviewer tool
 
 #### Scenario: Menu shows available tools only
@@ -89,7 +89,7 @@ The system SHALL provide a `/maestro review` command that has a different spoke 
 - **THEN** it shows only tools listed in the Available Tools section of `.ai/MAESTRO.md`
 
 #### Scenario: Flag bypass for review
-- **WHEN** user invokes `/maestro review` with `--tool=<name>` flag
+- **WHEN** user invokes `/maestro-04-review` with `--tool=<name>` flag
 - **THEN** the interactive menu is skipped and the specified tool is used
 
 #### Scenario: Result dispatch for review

@@ -3,11 +3,11 @@
 ## Purpose
 Maestro is a hub-and-spoke multi-agent orchestration system that enables coordinated work across multiple AI CLI tools (Claude Code, Gemini CLI, Codex CLI). It provides planning, challenge, execution, review, and reporting phases with quality gates and failure handling.
 ## Requirements
-### Requirement: Plan Command
-The system SHALL provide a `/maestro plan` command that decomposes a high-level goal into atomic tasks.
+### Requirement: Plan Skill
+The system SHALL provide a `/maestro-01-plan` skill that decomposes a high-level goal into atomic tasks.
 
 #### Scenario: Goal decomposition
-- **WHEN** user invokes `/maestro plan <goal>`
+- **WHEN** user invokes `/maestro-01-plan <goal>`
 - **THEN** the hub analyzes the goal and generates a task decomposition with dependencies and specialist assignments
 
 #### Scenario: User approval checkpoint
@@ -18,11 +18,11 @@ The system SHALL provide a `/maestro plan` command that decomposes a high-level 
 - **WHEN** user approves the plan
 - **THEN** the hub writes the plan to `.ai/MAESTRO.md`
 
-### Requirement: Challenge Command
-The system SHALL provide a `/maestro challenge` command that has spokes challenge the hub's plan before execution.
+### Requirement: Challenge Skill
+The system SHALL provide a `/maestro-02-challenge` skill that has spokes challenge the hub's plan before execution.
 
 #### Scenario: Plan dispatch for challenge
-- **WHEN** user invokes `/maestro challenge`
+- **WHEN** user invokes `/maestro-02-challenge`
 - **THEN** the hub dispatches the plan summary to one or more spokes for analysis
 
 #### Scenario: Challenge collection
@@ -33,11 +33,11 @@ The system SHALL provide a `/maestro challenge` command that has spokes challeng
 - **WHEN** hub receives challenges
 - **THEN** the hub incorporates feedback and revises the plan before user approval
 
-### Requirement: Run Command
-The system SHALL provide a `/maestro run` command that executes approved plans.
+### Requirement: Run Skill
+The system SHALL provide a `/maestro-03-run` skill that executes approved plans.
 
 #### Scenario: Plan loading
-- **WHEN** user invokes `/maestro run`
+- **WHEN** user invokes `/maestro-03-run`
 - **THEN** the hub loads the plan from `.ai/MAESTRO.md`
 
 #### Scenario: Task execution
@@ -53,18 +53,18 @@ The system SHALL provide a `/maestro run` command that executes approved plans.
 - **THEN** the hub collects, normalizes, and records the result in `.ai/MAESTRO.md`
 
 #### Scenario: Specific task execution
-- **WHEN** user invokes `/maestro run <task-id>`
+- **WHEN** user invokes `/maestro-03-run <task-id>`
 - **THEN** the hub executes only the specified task
 
 #### Scenario: Permission recovery
 - **WHEN** a spoke returns a `permission_denials` response
 - **THEN** the hub MAY use the provided file paths and content to complete the write operation directly
 
-### Requirement: Review Command
-The system SHALL provide a `/maestro review` command that has a different spoke review work before the hub accepts it.
+### Requirement: Review Skill
+The system SHALL provide a `/maestro-04-review` skill that has a different spoke review work before the hub accepts it.
 
 #### Scenario: Result dispatch for review
-- **WHEN** user invokes `/maestro review` after a spoke completes a task
+- **WHEN** user invokes `/maestro-04-review` after a spoke completes a task
 - **THEN** the hub dispatches the result to a different spoke for review
 
 #### Scenario: Review collection
@@ -75,18 +75,18 @@ The system SHALL provide a `/maestro review` command that has a different spoke 
 - **WHEN** hub receives the review
 - **THEN** the hub decides to accept the result, request revision from the original spoke, or escalate to user
 
-### Requirement: Status Command
-The system SHALL provide a `/maestro status` command that displays orchestration state.
+### Requirement: Status Skill
+The system SHALL provide a `/maestro-05-status` skill that displays orchestration state.
 
 #### Scenario: Status display
-- **WHEN** user invokes `/maestro status`
+- **WHEN** user invokes `/maestro-05-status`
 - **THEN** the hub displays the current goal, task statuses, blocking issues, and suggested actions
 
-### Requirement: Report Command
-The system SHALL provide a `/maestro report` command that generates a walkthrough from the execution log.
+### Requirement: Report Skill
+The system SHALL provide a `/maestro-06-report` skill that generates a walkthrough from the execution log.
 
 #### Scenario: Report generation
-- **WHEN** user invokes `/maestro report` after orchestration completes
+- **WHEN** user invokes `/maestro-06-report` after orchestration completes
 - **THEN** the hub generates a human-readable walkthrough from `.ai/MAESTRO-LOG.md`
 
 #### Scenario: Report contents
@@ -112,22 +112,22 @@ The system SHALL support opt-in execution logging with configurable verbosity.
 The system SHALL support any AI tool (Claude Code, Gemini CLI, Codex CLI) as the orchestrating hub.
 
 #### Scenario: Claude as hub
-- **WHEN** user invokes `/maestro` commands in Claude Code
+- **WHEN** user invokes `/maestro-*` skills in Claude Code
 - **THEN** Claude acts as hub and can dispatch to Gemini CLI or Codex CLI
 
 #### Scenario: Gemini as hub
-- **WHEN** user invokes `/maestro` commands in Gemini CLI
+- **WHEN** user invokes `/maestro-*` skills in Gemini CLI
 - **THEN** Gemini acts as hub and can dispatch to Claude Code or Codex CLI
 
 #### Scenario: Codex as hub
-- **WHEN** user invokes `/maestro` commands in Codex CLI
+- **WHEN** user invokes `/maestro-*` skills in Codex CLI
 - **THEN** Codex acts as hub and can dispatch to Claude Code or Gemini CLI
 
 ### Requirement: State File Management
 The system SHALL maintain orchestration state in `.ai/MAESTRO.md`.
 
 #### Scenario: State file creation
-- **WHEN** user approves a plan via `/maestro plan`
+- **WHEN** user approves a plan via `/maestro-01-plan`
 - **THEN** the system creates or updates `.ai/MAESTRO.md` with the plan
 
 #### Scenario: State file updates
@@ -225,14 +225,14 @@ The system SHALL use specific CLI dispatch patterns with required flags for each
 - **THEN** the command SHALL include `--full-auto` and `--json` flags
 
 #### Scenario: Dispatch pattern visibility
-- **WHEN** dispatch patterns are documented in command files
+- **WHEN** dispatch patterns are documented in skill files
 - **THEN** they SHALL be marked with prominent callouts indicating all flags are required
 
 ### Requirement: Interactive Logging Selection
 The system SHALL provide interactive logging level selection during plan approval.
 
 #### Scenario: Logging menu presentation
-- **WHEN** user approves a plan via `/maestro plan`
+- **WHEN** user approves a plan via `/maestro-01-plan`
 - **THEN** the hub presents a logging level menu with options: None, Summary, Detailed
 
 #### Scenario: Logging level application

@@ -13,8 +13,9 @@ docs export-ignore
 .gemini export-ignore
 
 # Exclude root-level markdown (except README.md - leave it unspecified so it's included)
-CLAUDE.md export-ignore
-AGENTS.md export-ignore
+# The leading slash matters: without it these also drop the feature files under installer/python/features/
+/CLAUDE.md export-ignore
+/AGENTS.md export-ignore
 
 # Exclude installer development files
 installer/python/venv export-ignore

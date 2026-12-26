@@ -7,19 +7,19 @@ Maestro currently assumes all three tools (Claude Code, Gemini CLI, Codex CLI) a
 - Challenge/review commands offering tools that don't exist
 - Failed dispatches when spokes aren't installed or authenticated
 
-Additionally, the `--tool` flags for `/maestro challenge` and `/maestro review` are not discoverable — users must read documentation to find them.
+Additionally, the `--tool` flags for `/maestro-02-challenge` and `/maestro-04-review` are not discoverable — users must read documentation to find them.
 
 ## What Changes
 
 ### 1. Spoke Availability Detection (New)
-- `/maestro plan` detects which CLI tools are installed at orchestration start
+- `/maestro-01-plan` detects which CLI tools are installed at orchestration start
 - Hub is automatically identified (the tool running the command)
 - User confirms available spokes before plan creation
 - Availability stored in `.ai/MAESTRO.md` for use by other commands
 
 ### 2. Interactive Tool Selection Menus
-- `/maestro challenge` shows menu for selecting challenger tool (step 2)
-- `/maestro review` shows menu for selecting reviewer tool (step 4)
+- `/maestro-02-challenge` shows menu for selecting challenger tool (step 2)
+- `/maestro-04-review` shows menu for selecting reviewer tool (step 4)
 - Menus only show tools confirmed as available
 - Flags (`--tool`, `--all`) bypass menus for power users
 
@@ -29,16 +29,10 @@ Additionally, the `--tool` flags for `/maestro challenge` and `/maestro review` 
 
 ## Impact
 
-- **Affected specs**: `maestro-orchestration` (Plan Command, Challenge Command, Review Command)
+- **Affected specs**: `maestro-orchestration` (Plan Skill, Challenge Skill, Review Skill)
 - **Affected files**:
-  - `installer/python/features/maestro/claude/commands/maestro-plan.md`
-  - `installer/python/features/maestro/claude/commands/maestro-challenge.md`
-  - `installer/python/features/maestro/claude/commands/maestro-review.md`
-  - `installer/python/features/maestro/codex/prompts/maestro-plan.md`
-  - `installer/python/features/maestro/codex/prompts/maestro-challenge.md`
-  - `installer/python/features/maestro/codex/prompts/maestro-review.md`
-  - `installer/python/features/maestro/gemini/extensions/maestro/commands/maestro-plan.toml`
-  - `installer/python/features/maestro/gemini/extensions/maestro/commands/maestro-challenge.toml`
-  - `installer/python/features/maestro/gemini/extensions/maestro/commands/maestro-review.toml`
+  - `installer/python/features/maestro/skills/maestro-01-plan/SKILL.md`
+  - `installer/python/features/maestro/skills/maestro-02-challenge/SKILL.md`
+  - `installer/python/features/maestro/skills/maestro-04-review/SKILL.md`
   - `installer/python/features/maestro/docs/USER-GUIDE.md`
   - `installer/python/features/maestro/docs/STATE-FILE-SPEC.md`

@@ -1,2 +1,2 @@
 ## Session Continuity
-When starting work on a project, consider checking for `.ai/CONTINUITY.md`. If it exists, present the summary and Suggested Prompt, then ask whether to proceed or adjust. Skip creating it until first milestone (PR merged, significant work completed). Update after milestones.
+When starting work on a project, consider checking for `.ai/CONTINUITY.md`. If it exists, verify claims against actual project state (filesystem, git log) before presenting — don't parrot stale information. Then present the summary and Suggested Prompt, and ask whether to proceed or adjust. Skip creating it until first milestone (PR merged, significant work completed). Update after milestones.

@@ -55,28 +55,6 @@ Session state written by one tool MUST be readable by all other supported tools.
 - **Then** Codex displays the work completed in the Claude session
 - **And** the user can continue from where Claude left off
 
-### Requirement: Expanded Format Structure
-The continuity file MUST use an expanded format (~500 tokens) with the following sections: Summary, Completed, In Progress, Blocked, Key Files, Context, Suggested Prompt, and Source.
-
-#### Scenario: Full format structure on update
-- **Given** a user runs `/continuity` and confirms an update
-- **When** the tool writes the continuity file
-- **Then** the file includes all required sections:
-  - Summary (project-level context)
-  - Completed (finished work items)
-  - In Progress (active work)
-  - Blocked (impediments or "None")
-  - Key Files (relevant file paths)
-  - Context (session-specific state)
-  - Suggested Prompt (actionable continuation)
-  - Source (tool name and UTC timestamp)
-
-#### Scenario: Token budget allocation
-- **Given** the tool is generating continuity content
-- **When** it writes the file
-- **Then** the total content is approximately 500 tokens
-- **And** the Suggested Prompt section receives priority allocation (~120 tokens)
-
 ### Requirement: Suggested Prompt for Session Handoff
 The continuity file MUST include an actionable Suggested Prompt that enables seamless session continuation.
 
@@ -91,4 +69,42 @@ The continuity file MUST include an actionable Suggested Prompt that enables sea
 - **When** the tool writes the continuity file
 - **Then** the Suggested Prompt explicitly mentions pending decisions
 - **And** provides options or context needed to make the decision
+
+### Requirement: Handoff Format Structure
+The continuity file MUST be a session-to-session handoff that complements `git log`, with the following sections: Orientation, Why we're here (not somewhere else), Open threads, Pitfalls for the next session, Suggested Prompt, and Source. It MUST NOT have a fixed length limit.
+
+#### Scenario: Full format structure on update
+- **Given** a user runs `/continuity` and confirms an update
+- **When** the tool writes the continuity file
+- **Then** the file includes all required sections:
+  - Orientation (where this sits in the broader work)
+  - Why we're here, not somewhere else (decisions, constraints and rejected alternatives)
+  - Open threads (work in flight with no commit yet, or a plain statement that there is none)
+  - Pitfalls for the next session (gotchas not yet stable enough for CLAUDE.md)
+  - Suggested Prompt (actionable continuation)
+  - Source (tool name, UTC timestamp and git HEAD short sha)
+
+#### Scenario: Content already in the repo is left out
+- **Given** information that can be derived from `git log`, the file tree or the plan document
+- **When** the tool writes the continuity file
+- **Then** it leaves that information out or replaces it with a pointer
+
+### Requirement: Update Discipline
+When updating an existing continuity file, the tool MUST compare it with the commits made since the sha in Source, and remove what those commits now record.
+
+#### Scenario: Shipped work leaves the file
+- **Given** a continuity file whose Source sha is older than the current HEAD
+- **When** the user confirms an update
+- **Then** the tool reviews `git log <last-sha>..HEAD`
+- **And** removes open threads that have shipped
+- **And** refreshes the Suggested Prompt, the timestamp and the sha
+
+### Requirement: Verify Before Presenting
+Before presenting continuity state, the tool MUST verify its claims against the actual project state, including the filesystem and git log.
+
+#### Scenario: Stale claim found at session start
+- **Given** a continuity file that says a branch is unmerged
+- **And** git log shows that the branch has been merged
+- **When** the tool presents the continuity state
+- **Then** it reports the actual state instead of repeating the stale claim
 

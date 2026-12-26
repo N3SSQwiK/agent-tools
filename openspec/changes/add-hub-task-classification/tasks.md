@@ -5,9 +5,9 @@
 
 ## 2. Command Implementation
 
-- [ ] 2.1 Update `/maestro plan` commands to classify tasks during plan generation
+- [ ] 2.1 Update `/maestro-01-plan` skill to classify tasks during plan generation
 - [ ] 2.2 Add `[HUB]` / `[SPOKE]` markers to plan output format
-- [ ] 2.3 Update `/maestro run` commands to check classification before dispatch
+- [ ] 2.3 Update `/maestro-03-run` skill to check classification before dispatch
 - [ ] 2.4 Implement hub-only task execution path (execute directly, not via spoke)
 
 ## 3. Classification Logic
@@ -18,7 +18,7 @@
 
 ## 4. Challenge Command Update
 
-- [ ] 4.1 Update `/maestro challenge` commands to instruct challengers to flag task classification issues
+- [ ] 4.1 Update `/maestro-02-challenge` skill to instruct challengers to flag task classification issues
 - [ ] 4.2 Add example challenge output for misclassified tasks
 
 ## 5. State File Updates

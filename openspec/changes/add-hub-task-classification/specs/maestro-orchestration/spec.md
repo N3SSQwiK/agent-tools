@@ -48,13 +48,13 @@ The system SHALL classify tasks as hub-only or delegatable before dispatch to en
 
 ## MODIFIED Requirements
 
-### Requirement: Challenge Command
+### Requirement: Challenge Skill
 
-The system SHALL provide a `/maestro challenge` command that has spokes challenge the hub's plan before execution.
+The system SHALL provide a `/maestro-02-challenge` skill that has spokes challenge the hub's plan before execution.
 
 #### Scenario: Plan dispatch for challenge
 
-- **WHEN** user invokes `/maestro challenge`
+- **WHEN** user invokes `/maestro-02-challenge`
 - **THEN** the hub dispatches the plan summary to one or more spokes for analysis
 
 #### Scenario: Challenge collection

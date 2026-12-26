@@ -57,29 +57,29 @@
 ## 4. Migrate Maestro Feature
 
 - [ ] 4.1 Create skill directories for each Maestro command:
-  - `features/maestro/skills/maestro-plan/`
-  - `features/maestro/skills/maestro-run/`
-  - `features/maestro/skills/maestro-review/`
-  - `features/maestro/skills/maestro-challenge/`
-  - `features/maestro/skills/maestro-status/`
-  - `features/maestro/skills/maestro-report/`
+  - `features/maestro/skills/maestro-01-plan/`
+  - `features/maestro/skills/maestro-03-run/`
+  - `features/maestro/skills/maestro-04-review/`
+  - `features/maestro/skills/maestro-02-challenge/`
+  - `features/maestro/skills/maestro-05-status/`
+  - `features/maestro/skills/maestro-06-report/`
 - [ ] 4.2 Create `SKILL.md` for each with appropriate frontmatter:
-  - `maestro-plan`: `disable-model-invocation: false` (can auto-invoke)
-  - `maestro-run`: `disable-model-invocation: true` (manual only)
-  - `maestro-review`: `disable-model-invocation: false`
-  - `maestro-challenge`: `disable-model-invocation: true` (manual only)
-  - `maestro-status`: `disable-model-invocation: false`
-  - `maestro-report`: `disable-model-invocation: false`
+  - `maestro-01-plan`: `disable-model-invocation: false` (can auto-invoke)
+  - `maestro-03-run`: `disable-model-invocation: true` (manual only)
+  - `maestro-04-review`: `disable-model-invocation: false`
+  - `maestro-02-challenge`: `disable-model-invocation: true` (manual only)
+  - `maestro-05-status`: `disable-model-invocation: false`
+  - `maestro-06-report`: `disable-model-invocation: false`
 - [ ] 4.3 Move instruction content from respective command files
-- [ ] 4.4 Add `templates/` directory to `maestro-plan`:
+- [ ] 4.4 Add `templates/` directory to `maestro-01-plan`:
   - Extract "Plan Output Format" section into `templates/plan-format.md`
   - Reference template from SKILL.md body using relative path
   - Template is plain markdown (no templating engine)
-- [ ] 4.5 Add `templates/` directory to `maestro-run`:
+- [ ] 4.5 Add `templates/` directory to `maestro-03-run`:
   - Extract task handoff format into `templates/task-handoff.md`
   - Reference template from SKILL.md body using relative path
   - Template is plain markdown (no templating engine)
-- [ ] 4.6 Add `hooks/` directory to `maestro-run` (from research):
+- [ ] 4.6 Add `hooks/` directory to `maestro-03-run` (from research):
   - `scope-guard.py`
   - `safety-rails.py`
   - `dispatch-validator.py`

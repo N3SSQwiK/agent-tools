@@ -51,13 +51,15 @@ agent-tools/
 │       ├── nexus.py             # TUI application
 │       └── features/            # Feature modules (bundled with package)
 │           ├── continuity/      # Session continuity feature
-│           │   ├── claude/      # Claude Code files
-│           │   ├── gemini/      # Gemini CLI files
-│           │   └── codex/       # Codex CLI files
+│           │   ├── claude/      # Claude Code global instructions
+│           │   ├── gemini/      # Gemini CLI global instructions
+│           │   ├── codex/       # Codex CLI global instructions
+│           │   └── skills/      # Unified skills (all tools)
 │           └── maestro/         # Multi-agent orchestration
-│               ├── claude/      # Claude Code commands
-│               ├── gemini/      # Gemini CLI extensions
-│               ├── codex/       # Codex CLI prompts
+│               ├── claude/      # Claude Code global instructions
+│               ├── gemini/      # Gemini CLI global instructions
+│               ├── codex/       # Codex CLI global instructions
+│               ├── skills/      # Unified skills (6 maestro skills)
 │               └── docs/        # Maestro documentation
 ├── pyproject.toml               # Python package configuration
 ├── install.sh                   # Bootstrap script (creates venv, runs TUI)
@@ -71,39 +73,33 @@ agent-tools/
 Session continuity tracking across projects with seamless tool switching.
 
 **How it works:**
-1. **Run `/continuity`** → Agent reads `.ai/CONTINUITY.md`, presents summary and suggested prompt
+1. **Run `/continuity`** → Agent reads `.ai/CONTINUITY.md`, checks it against the project, then presents the summary and suggested prompt
 2. **Update** → Confirm to update with current session state
 3. **Next session** → Run `/continuity` again to resume context
 
 **Unified location:** All tools read/write to `.ai/CONTINUITY.md` in your project root. This enables switching between Claude, Gemini, and Codex without losing context.
 
-**Format (~500 tokens):**
+**Format:** A handoff that complements `git log` instead of repeating it. There's no length limit.
 ```markdown
 # Continuity
 
-## Summary
-[Project context - what is being built and why]
+## Orientation
+[Where this sits in the broader work]
 
-## Completed
-- [Recent finished work items, 5-7 max]
+## Why we're here, not somewhere else
+[Decisions, constraints and rejected alternatives that git doesn't show]
 
-## In Progress
-- [Active work not yet complete]
+## Open threads
+[Work in flight with no commit yet, and what would close it]
 
-## Blocked
-[Impediments or "None"]
-
-## Key Files
-- `path/to/file` - [description]
-
-## Context
-[Session state, preferences, constraints]
+## Pitfalls for the next session
+[Gotchas not yet stable enough for CLAUDE.md]
 
 ## Suggested Prompt
-> [Actionable prompt to continue work in next session]
+> [Copy-pasteable prompt that resumes the work cold]
 
 ## Source
-[Tool Name] | [YYYY-MM-DD HH:MM UTC]
+[Tool Name] | [YYYY-MM-DD HH:MM UTC] | [git HEAD short sha]
 ```
 
 **Migration:** Tools automatically detect legacy files (`.claude/CONTINUITY.md`, `.gemini/CONTINUITY.md`, `.codex/CONTINUITY.md`) and offer to migrate them to the unified location.
@@ -115,12 +111,12 @@ Multi-agent orchestration system enabling any AI tool to coordinate complex task
 **Commands:**
 | Command | Purpose |
 |---------|---------|
-| `/maestro plan <goal>` | Decompose goal into atomic tasks |
-| `/maestro challenge` | Have spokes challenge the plan |
-| `/maestro run [task-id]` | Execute plan or specific task |
-| `/maestro review [task-id]` | Cross-tool review of completed work |
-| `/maestro status` | Display current orchestration state |
-| `/maestro report` | Generate execution walkthrough |
+| `/maestro-01-plan <goal>` | Decompose goal into atomic tasks |
+| `/maestro-02-challenge` | Have spokes challenge the plan |
+| `/maestro-03-run [task-id]` | Execute plan or specific task |
+| `/maestro-04-review [task-id]` | Cross-tool review of completed work |
+| `/maestro-05-status` | Display current orchestration state |
+| `/maestro-06-report` | Generate execution walkthrough |
 
 **How it works:**
 1. **Plan** → Hub analyzes codebase, creates task breakdown with specialist assignments
@@ -141,33 +137,29 @@ Multi-agent orchestration system enabling any AI tool to coordinate complex task
 ## Adding Features
 
 1. Create directory: `installer/python/features/<feature-name>/`
-2. Add tool-specific subdirectories with config files
-3. Run `nexus-ai` (or `./install.sh`) to install
+2. Add `skills/<skill-name>/SKILL.md` with YAML frontmatter
+3. Optionally add global instruction files per tool (`claude/CLAUDE.md`, etc.)
+4. Run `nexus-ai` (or `./install.sh`) to install
 
 ### Structure for a new feature:
 
 ```
 installer/python/features/<feature-name>/
 ├── claude/
-│   ├── CLAUDE.md              # Global instructions (merged, optional)
-│   └── commands/
-│       └── <feature-name>[-*].md   # Slash command(s)
+│   └── CLAUDE.md              # Global instructions (merged, optional)
 ├── gemini/
-│   ├── GEMINI.md              # Global instructions (merged, optional)
-│   └── extensions/
-│       └── <feature-name>/
-│           ├── gemini-extension.json
-│           └── commands/
-│               └── <feature-name>[-*].toml
-└── codex/
-    ├── AGENTS.md              # Global instructions (merged, optional)
-    └── prompts/
-        └── <feature-name>[-*].md   # Slash command(s)
+│   └── GEMINI.md              # Global instructions (merged, optional)
+├── codex/
+│   └── AGENTS.md              # Global instructions (merged, optional)
+└── skills/                    # Unified skills (all tools)
+    └── <skill-name>/
+        ├── SKILL.md           # Skill with YAML frontmatter
+        └── templates/         # Optional supporting files
 ```
 
-**Single vs. multi-command features:**
-- Single command: `continuity.md`
-- Multiple commands: `maestro-plan.md`, `maestro-run.md`, `maestro-status.md`, etc.
+**Single vs. multi-skill features:**
+- Single skill: `skills/continuity/SKILL.md`
+- Multiple skills: `skills/maestro-01-plan/SKILL.md`, `skills/maestro-03-run/SKILL.md`, etc.
 
 ## Managed Blocks
 
@@ -201,12 +193,12 @@ nexus-ai
 
 To release a new version:
 
-1. Update version in `installer/__init__.py` and `pyproject.toml`
+1. Update version in `installer/__init__.py` and `pyproject.toml`, plus the fallbacks in `installer/python/__init__.py` and `installer/python/nexus.py`
 2. Commit and push to main
 3. Create and push a tag:
    ```bash
-   git tag v1.x.x
-   git push origin v1.x.x
+   git tag v2.x.x
+   git push origin v2.x.x
    ```
 
 The release workflow will automatically:
@@ -215,6 +207,5 @@ The release workflow will automatically:
 
 ## Documentation
 
-- [Claude Code Commands](docs/CLAUDE-COMMANDS.md)
-- [Gemini CLI Extensions](docs/GEMINI-EXTENSIONS.md)
-- [Codex CLI Custom Prompts](docs/CODEX-COMMANDS.md)
+- [Agent Skills Reference](docs/AGENT-SKILLS.md) — Unified skill format for all tools
+- [Maestro User Guide](installer/python/features/maestro/docs/USER-GUIDE.md) — Multi-agent orchestration

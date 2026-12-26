@@ -2,25 +2,6 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-<!-- OPENSPEC:START -->
-# OpenSpec Instructions
-
-These instructions are for AI assistants working in this project.
-
-Always open `@/openspec/AGENTS.md` when the request:
-- Mentions planning or proposals (words like proposal, spec, change, plan)
-- Introduces new capabilities, breaking changes, architecture shifts, or big performance/security work
-- Sounds ambiguous and you need the authoritative spec before coding
-
-Use `@/openspec/AGENTS.md` to learn:
-- How to create and apply change proposals
-- Spec format and conventions
-- Project structure and guidelines
-
-Keep this managed block so 'openspec update' can refresh the instructions.
-
-<!-- OPENSPEC:END -->
-
 ## Commands
 
 ```bash
@@ -49,27 +30,29 @@ installer/python/venv/bin/python installer/python/nexus.py
 
 ### Installation Flow
 1. WelcomeScreen → ToolsScreen (select assistants) → FeaturesScreen → InstallingScreen → DoneScreen
-2. Each tool installs to its config directory:
-   - Claude: `~/.claude/commands/` (copies)
-   - Gemini: `~/.gemini/extensions/` (copies + JSON enablement)
-   - Codex: `~/.codex/prompts/` (copies)
+2. Each tool installs skills to its config directory:
+   - Claude: `~/.claude/skills/<name>/` (clean replace via `rmtree` + `copytree`)
+   - Gemini: `~/.gemini/skills/<name>/` (auto-discovered, no enablement needed)
+   - Codex: `~/.codex/skills/<name>/` (requires CLI restart to discover)
+3. Legacy v1.x files (`commands/`, `extensions/`, `prompts/`) are automatically cleaned up
 
 ### Feature Structure
 Features live in `installer/python/features/<name>/` (bundled with Python package):
 ```
 installer/python/features/<name>/
 ├── claude/
-│   ├── CLAUDE.md                 # Global instructions (merged)
-│   └── commands/<name>[-*].md    # Slash command(s) (copied)
+│   └── CLAUDE.md                 # Global instructions (merged)
 ├── gemini/
-│   ├── GEMINI.md                 # Global instructions (merged)
-│   └── extensions/<name>/        # Extension bundle (copied)
-└── codex/
-    ├── AGENTS.md                 # Global instructions (merged)
-    └── prompts/<name>[-*].md     # Prompt(s) (copied)
+│   └── GEMINI.md                 # Global instructions (merged)
+├── codex/
+│   └── AGENTS.md                 # Global instructions (merged)
+└── skills/                       # Unified skills (all tools)
+    └── <skill-name>/
+        ├── SKILL.md              # Skill with YAML frontmatter
+        └── templates/            # Optional template files
 ```
 
-Multi-command features use the `<name>-<subcommand>.md` pattern (e.g., `maestro-plan.md`, `maestro-run.md`).
+Each `SKILL.md` has YAML frontmatter with `name` (kebab-case, ≤64 chars) and `description` (single-line). Optional fields include `disable-model-invocation` for manual-only skills.
 
 ### Feature Path Resolution
 The `get_features_path()` function in `nexus.py` finds features in multiple contexts:
@@ -166,7 +149,7 @@ For code that runs both installed (Homebrew) and directly (`./install.sh`):
 try:
     from installer import __version__
 except ImportError:
-    __version__ = "1.0.0"  # Fallback for direct script execution
+    __version__ = "2.0.0"  # Fallback for direct script execution
 ```
 
 ### brew audit Requirements
