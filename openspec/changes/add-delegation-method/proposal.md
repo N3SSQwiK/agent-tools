@@ -20,7 +20,7 @@ Without explicit guidance, implementations may inconsistently choose delegation 
 - All other delegation uses CLI spawn
 
 ### 2. Update Run Command Documentation
-- Document delegation method selection in `maestro-run.md` for each tool
+- Document delegation method selection in `maestro-03-run/SKILL.md`
 - Update SPOKE-CONTRACT.md with delegation method guidance
 
 ## Relationship to Other Work
@@ -36,7 +36,5 @@ This proposal addresses the *execution mechanism* after tool selection — a dow
 
 - **Affected specs**: `maestro-orchestration` (Run Command requirement)
 - **Affected files**:
-  - `installer/python/features/maestro/claude/commands/maestro-run.md`
-  - `installer/python/features/maestro/codex/prompts/maestro-run.md`
-  - `installer/python/features/maestro/gemini/extensions/maestro/commands/maestro-run.toml`
+  - `installer/python/features/maestro/skills/maestro-03-run/SKILL.md`
   - `installer/python/features/maestro/docs/SPOKE-CONTRACT.md`

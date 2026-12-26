@@ -30,7 +30,7 @@ Each feature MUST follow a standard directory structure under `features/<feature
 - **Then** it finds `skills/<skill-name>/SKILL.md`
 
 #### Scenario: Feature with multiple skills
-- **Given** a feature with multiple skill directories (e.g., `maestro-plan`, `maestro-run`)
+- **Given** a feature with multiple skill directories (e.g., `maestro-01-plan`, `maestro-03-run`)
 - **When** the installer processes the feature
 - **Then** it finds all directories under `skills/` and installs each one
 

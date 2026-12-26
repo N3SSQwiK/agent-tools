@@ -109,7 +109,7 @@ When starting work on a project, check for `.ai/CONTINUITY.md`...
 
 ```markdown
 ---
-name: maestro-run
+name: maestro-03-run
 description: Execute approved orchestration plan or specific task
 disable-model-invocation: true
 allowed-tools: Read, Bash, Edit, Write

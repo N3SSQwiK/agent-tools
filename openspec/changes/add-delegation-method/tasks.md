@@ -2,22 +2,11 @@
 
 ## 1. Update Claude Code Run Command
 
-- [ ] 1.1 Update `maestro-run.md` to specify delegation method selection
+- [ ] 1.1 Update `skills/maestro-03-run/SKILL.md` to specify delegation method selection
   - Add decision logic: same-tool → Task tool, cross-tool → CLI spawn
   - Document Task tool invocation pattern for self-delegation
   - Preserve existing CLI spawn patterns for cross-tool delegation
-
-## 2. Update Codex CLI Run Command
-
-- [ ] 2.1 Update `maestro-run.md` (Codex version)
-  - Document that all delegation uses CLI spawn
-  - No Task tool equivalent available
-
-## 3. Update Gemini CLI Run Command
-
-- [ ] 3.1 Update `maestro-run.toml`
-  - Document that all delegation uses CLI spawn
-  - No within-session subagent equivalent available
+  - Document that Gemini/Codex always use CLI spawn (no Task tool equivalent)
 
 ## 4. Update Spoke Contract Documentation
 

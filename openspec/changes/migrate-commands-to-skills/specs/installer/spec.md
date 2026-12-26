@@ -49,7 +49,7 @@ Each feature MUST follow a standard directory structure under `features/<feature
 - **Then** it finds a directory at `skills/<skill-name>/` containing `SKILL.md`
 
 #### Scenario: Feature with multiple skills
-- **Given** a feature with multiple skills (e.g., `maestro-plan`, `maestro-run`)
+- **Given** a feature with multiple skills (e.g., `maestro-01-plan`, `maestro-03-run`)
 - **When** the installer processes the feature
 - **Then** it uses glob pattern `features/<feature>/skills/*/SKILL.md`
 - **And** treats each parent directory as a skill bundle

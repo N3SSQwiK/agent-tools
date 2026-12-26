@@ -16,5 +16,5 @@ The guardrails are working correctly—the problem is the dispatch decision itse
 ## Impact
 
 - Affected specs: `maestro-orchestration`
-- Affected code: All `/maestro run` command implementations (Claude, Gemini, Codex)
+- Affected code: `/maestro-03-run` skill implementation
 - No breaking changes—this adds classification logic before existing dispatch
